@@ -102,23 +102,31 @@ const ContactSection = () => {
   };
 
   return (
-    <Section id={SECTION_IDS.CONTACT} title="Get In Touch" className="bg-neutral-800">
+    <Section id={SECTION_IDS.CONTACT} title="Get In Touch" style={{ backgroundColor: 'var(--bg-secondary)' }}>
       <div ref={containerRef} className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 overflow-hidden py-4">
         
         {/* LEFT COLUMN: Contact Info */}
         <div className="flex flex-col justify-center">
-          <h3 className="contact-info-anim text-3xl md:text-4xl font-bold text-neutral-100 mb-6 leading-tight">
-            Let's build something <span className="text-primary-light">amazing together.</span>
+          <h3 className="contact-info-anim text-3xl md:text-4xl font-bold mb-6 leading-tight"
+              style={{ color: 'var(--text-primary)' }}>
+            Let's build something{' '}
+            <span style={{ color: 'var(--accent-primary)' }}>together.</span>
           </h3>
-          <p className="contact-info-anim text-neutral-300 mb-8 text-lg leading-relaxed">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of something innovative. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+          <p className="contact-info-anim mb-8 text-lg leading-relaxed"
+             style={{ color: 'var(--text-secondary)' }}>
+            I'm always open to discussing new projects, creative ideas, or opportunities.
+            Whether you have a question or just want to say hi, I'll try my best to get back to you!
           </p>
-          
-          <div className="contact-info-anim bg-neutral-900/50 border border-neutral-700/50 p-6 rounded-xl inline-block mb-10 shadow-lg">
-            <p className="text-sm text-neutral-400 mb-1 uppercase tracking-wider font-semibold">Direct Email</p>
-            <a 
-              href="mailto:your.email@example.com" 
-              className="text-xl font-medium text-primary-light hover:text-white transition-colors duration-300 flex items-center group"
+
+          <div className="contact-info-anim p-6 rounded-xl inline-block mb-10"
+               style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)' }}>
+            <p className="text-xs mb-1 uppercase tracking-wider font-semibold" style={{ color: 'var(--text-secondary)' }}>Direct Email</p>
+            <a
+              href="mailto:your.email@example.com"
+              className="text-lg font-medium flex items-center group transition-colors"
+              style={{ color: 'var(--accent-primary)' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-hover)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--accent-primary)'}
             >
               [Insert Your Email Here]
               <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -126,7 +134,7 @@ const ContactSection = () => {
           </div>
 
           <div className="flex space-x-6 items-center">
-            <span className="contact-info-anim text-neutral-400 font-medium">Follow me:</span>
+            <span className="contact-info-anim text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Connect:</span>
             {socialLinks.map((link) => (
               <a
                 key={link.name}
@@ -134,66 +142,87 @@ const ContactSection = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`My ${link.name} profile`}
-                className="social-icon-anim group p-3 bg-neutral-700/30 border border-neutral-600/50 rounded-full hover:bg-primary hover:border-primary transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(99,102,241,0.5)]"
+                className="social-icon-anim group p-2.5 rounded-full transition-all duration-300"
+                style={{ border: '1px solid var(--border-subtle)', backgroundColor: 'transparent' }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--border-accent)'; e.currentTarget.style.backgroundColor = 'var(--accent-soft)'; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border-subtle)'; e.currentTarget.style.backgroundColor = 'transparent'; }}
               >
-                {React.cloneElement(link.icon, { className: 'w-6 h-6 text-neutral-300 group-hover:text-white transition-colors' })}
+                {React.cloneElement(link.icon, { className: 'w-5 h-5', style: { color: 'var(--text-secondary)' } })}
               </a>
             ))}
           </div>
         </div>
 
         {/* RIGHT COLUMN: Contact Form */}
-        <div className="contact-form-card bg-neutral-900/60 backdrop-blur-xl border border-neutral-700/50 p-8 md:p-10 rounded-2xl shadow-2xl relative">
+        <div className="contact-form-card rounded-2xl p-8 md:p-10 relative"
+             style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)' }}>
           
-          {/* Subtle glowing orb behind form */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full filter blur-[80px] pointer-events-none -z-10"></div>
 
           <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
             <div className="form-field-anim">
-              <label htmlFor="name" className="block text-sm font-medium text-neutral-300 mb-2">Full Name</label>
-              <input 
-                type="text" name="name" id="name" value={formData.name} onChange={handleChange} required 
-                className="w-full px-4 py-3 bg-neutral-800/80 border border-neutral-600 rounded-lg shadow-inner placeholder-neutral-500 text-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300" 
+              <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider mb-2"
+                     style={{ color: 'var(--text-secondary)' }}>Full Name</label>
+              <input
+                type="text" name="name" id="name" value={formData.name} onChange={handleChange} required
+                className="w-full px-4 py-3 rounded-lg outline-none transition-all duration-300"
+                style={{ backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', color: 'var(--text-primary)' }}
+                onFocus={e => e.currentTarget.style.borderColor = 'var(--border-accent)'}
+                onBlur={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
                 placeholder="John Doe"
               />
             </div>
             
             <div className="form-field-anim">
-              <label htmlFor="email" className="block text-sm font-medium text-neutral-300 mb-2">Email Address</label>
-              <input 
+              <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider mb-2"
+                     style={{ color: 'var(--text-secondary)' }}>Email Address</label>
+              <input
                 type="email" name="email" id="email" value={formData.email} onChange={handleChange} required
-                className="w-full px-4 py-3 bg-neutral-800/80 border border-neutral-600 rounded-lg shadow-inner placeholder-neutral-500 text-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300" 
+                className="w-full px-4 py-3 rounded-lg outline-none transition-all duration-300"
+                style={{ backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', color: 'var(--text-primary)' }}
+                onFocus={e => e.currentTarget.style.borderColor = 'var(--border-accent)'}
+                onBlur={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
                 placeholder="john@example.com"
               />
             </div>
             
             <div className="form-field-anim">
-              <label htmlFor="subject" className="block text-sm font-medium text-neutral-300 mb-2">Subject</label>
-              <input 
+              <label htmlFor="subject" className="block text-xs font-semibold uppercase tracking-wider mb-2"
+                     style={{ color: 'var(--text-secondary)' }}>Subject</label>
+              <input
                 type="text" name="subject" id="subject" value={formData.subject} onChange={handleChange} required
-                className="w-full px-4 py-3 bg-neutral-800/80 border border-neutral-600 rounded-lg shadow-inner placeholder-neutral-500 text-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300" 
+                className="w-full px-4 py-3 rounded-lg outline-none transition-all duration-300"
+                style={{ backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', color: 'var(--text-primary)' }}
+                onFocus={e => e.currentTarget.style.borderColor = 'var(--border-accent)'}
+                onBlur={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
                 placeholder="How can I help you?"
               />
             </div>
             
             <div className="form-field-anim">
-              <label htmlFor="message" className="block text-sm font-medium text-neutral-300 mb-2">Message</label>
-              <textarea 
+              <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider mb-2"
+                     style={{ color: 'var(--text-secondary)' }}>Message</label>
+              <textarea
                 name="message" id="message" rows={5} value={formData.message} onChange={handleChange} required
-                className="w-full px-4 py-3 bg-neutral-800/80 border border-neutral-600 rounded-lg shadow-inner placeholder-neutral-500 text-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 resize-none"
+                className="w-full px-4 py-3 rounded-lg outline-none transition-all duration-300 resize-none"
+                style={{ backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border-subtle)', color: 'var(--text-primary)' }}
+                onFocus={e => e.currentTarget.style.borderColor = 'var(--border-accent)'}
+                onBlur={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
                 placeholder="Write your message here..."
               ></textarea>
             </div>
-            
+
             <div className="form-field-anim h-6">
-              {error && <p className="text-red-400 text-sm animate-pulse">{error}</p>}
-              {isSubmitted && <p className="text-green-400 text-sm font-medium">✨ Thank you! Your message has been sent.</p>}
+              {error && <p className="text-sm" style={{ color: '#e87070' }}>{error}</p>}
+              {isSubmitted && <p className="text-sm font-medium" style={{ color: 'var(--accent-primary)' }}>✓ Thank you! Your message has been sent.</p>}
             </div>
             
             <div className="form-field-anim pt-2">
-              <button 
+              <button
                 type="submit"
-                className="submit-btn w-full flex justify-center py-4 px-8 border border-transparent rounded-lg shadow-[0_4px_14px_0_rgba(99,102,241,0.39)] text-base font-bold text-white bg-primary hover:bg-primary-light hover:shadow-[0_6px_20px_rgba(99,102,241,0.23)] focus:outline-none transition-all duration-300 transform"
+                className="submit-btn w-full flex justify-center py-4 px-8 rounded-xl text-base font-bold transition-all duration-300"
+                style={{ backgroundColor: 'var(--accent-primary)', color: '#0F1115' }}
+                onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'var(--accent-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
+                onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'var(--accent-primary)'; e.currentTarget.style.transform = 'translateY(0)'; }}
               >
                 Send Message
               </button>

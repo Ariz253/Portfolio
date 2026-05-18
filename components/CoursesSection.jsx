@@ -69,12 +69,15 @@ export default function CoursesSection() {
   }, { scope: containerRef });
 
   return (
-    <Section id="courses" title="Courses & Certificates" className="bg-neutral-900/50">
+    <Section id="courses" title="Certifications" style={{ backgroundColor: 'var(--bg-primary)' }}>
       <div ref={containerRef} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {courses.map((c, i) => (
           <article 
             key={i} 
-            className="course-card group relative flex flex-col bg-neutral-800/40 backdrop-blur-md border border-neutral-700/50 rounded-2xl p-6 hover:bg-neutral-800/80 hover:border-primary/50 transition-all duration-500 shadow-lg hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-primary/10 overflow-hidden h-full"
+          className="course-card group relative flex flex-col rounded-xl p-6 transition-all duration-300 overflow-hidden h-full"
+            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)' }}
+            onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-accent)'}
+            onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
           >
             {/* Background decorative element */}
             <div className="absolute -right-6 -top-6 text-neutral-700/20 group-hover:text-primary/10 transition-colors duration-500 transform group-hover:scale-110 group-hover:rotate-12 pointer-events-none">
@@ -84,15 +87,18 @@ export default function CoursesSection() {
             <div className="relative z-10 flex flex-col flex-grow">
               <header className="mb-4">
                 <div className="flex justify-between items-start gap-4 mb-2">
-                  <h3 className="text-xl font-bold text-neutral-100 group-hover:text-primary-light transition-colors leading-tight">
+                  <h3 className="text-lg font-bold leading-tight transition-colors"
+                       style={{ color: 'var(--text-primary)' }}>
                     {c.name}
                   </h3>
-                  <span className="flex-shrink-0 text-xs font-semibold text-secondary-light bg-secondary/10 px-2.5 py-1 rounded-md whitespace-nowrap">
+                  <span className="flex-shrink-0 text-xs font-medium px-2 py-0.5 rounded"
+                        style={{ backgroundColor: 'rgba(176,141,87,0.08)', color: 'var(--accent-primary)', border: '1px solid var(--border-accent)' }}>
                     {c.date}
                   </span>
                 </div>
-                <div className="flex items-center text-sm font-medium text-primary/80">
-                  <CertificateIcon className="w-4 h-4 mr-1.5" />
+                <div className="flex items-center text-xs font-medium mt-1"
+                     style={{ color: 'var(--text-secondary)' }}>
+                  <CertificateIcon className="w-3.5 h-3.5 mr-1.5" />
                   {c.provider}
                 </div>
               </header>
@@ -102,9 +108,10 @@ export default function CoursesSection() {
                 <div className="mt-2 mb-6 flex-grow">
                   <div className="flex flex-wrap gap-2">
                     {c.skills.map((skill, idx) => (
-                      <span 
-                        key={idx} 
-                        className="text-xs text-neutral-300 bg-neutral-900/50 border border-neutral-700 px-2 py-1 rounded-full"
+                      <span
+                        key={idx}
+                        className="text-xs px-2.5 py-0.5 rounded-full"
+                        style={{ color: 'var(--text-secondary)', backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid var(--border-subtle)' }}
                       >
                         {skill}
                       </span>
@@ -115,14 +122,16 @@ export default function CoursesSection() {
                 <div className="flex-grow"></div> // Spacer if no skills
               )}
 
-              {/* Footer / Link */}
               {c.link && (
-                <div className="mt-auto pt-4 border-t border-neutral-700/50">
+                <div className="mt-auto pt-4" style={{ borderTop: '1px solid var(--border-subtle)' }}>
                   <a
                     href={c.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center text-sm font-semibold text-neutral-400 group-hover:text-primary-light transition-colors"
+                    className="inline-flex items-center text-sm font-medium transition-colors"
+                    style={{ color: 'var(--text-secondary)' }}
+                    onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-primary)'}
+                    onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
                   >
                     View Credential
                     <ArrowRightIcon className="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" />

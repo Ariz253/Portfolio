@@ -83,34 +83,34 @@ const Header = () => {
     }
   };
   
-  const navItemClasses = (id) => 
-    `nav-link-underline px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ease-in-out cursor-pointer ${
-      activeSection === id 
-      ? 'text-primary-light active'
-      : 'text-neutral-300 hover:text-white'
+  const navItemClasses = (id) =>
+    `nav-link-underline px-3 py-2 text-sm font-medium cursor-pointer ${
+      activeSection === id
+        ? 'text-ink-primary active'
+        : ''
     }`;
-  
-  // Notice the transform classes added based on `isVisible`
+
   const headerBaseClasses = "fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform-gpu";
   const visibilityClasses = isVisible ? "translate-y-0" : "-translate-y-full";
-  const scrolledClasses = "bg-neutral-900/80 backdrop-blur-lg shadow-xl border-b border-neutral-800/50";
+  const scrolledClasses = "backdrop-blur-lg shadow-lg";
   const transparentClasses = "bg-transparent";
 
   return (
-    <header 
+    <header
       ref={headerRef}
       className={`${headerBaseClasses} ${visibilityClasses} ${isScrolled || isMobileMenuOpen ? scrolledClasses : transparentClasses}`}
+      style={isScrolled || isMobileMenuOpen ? { backgroundColor: 'rgba(15,17,21,0.9)', borderBottom: '1px solid var(--border-subtle)' } : {}}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-screen-xl">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
-            <a 
+            <a
               href={`#${SECTION_IDS.HOME}`}
-              onClick={(e) => { 
-                e.preventDefault(); navigateToSection(SECTION_IDS.HOME); 
-              }} 
-              className="text-2xl font-bold text-primary hover:text-primary-light transition-colors">
-              Portfolio
+              onClick={(e) => { e.preventDefault(); navigateToSection(SECTION_IDS.HOME); }}
+              className="text-xl font-bold tracking-wide transition-colors"
+              style={{ color: 'var(--accent-primary)' }}
+            >
+              AEK.
             </a>
           </div>
           <div className="hidden md:block">
@@ -132,7 +132,8 @@ const Header = () => {
             <button
               onClick={toggleMobileMenu}
               type="button"
-              className="inline-flex items-center justify-center p-2 rounded-md text-neutral-300 hover:text-white hover:bg-neutral-700/50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+              className="inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors"
+              style={{ color: 'var(--text-secondary)' }}
               aria-controls="mobile-menu"
               aria-expanded={isMobileMenuOpen}
             >
@@ -144,17 +145,17 @@ const Header = () => {
       </div>
 
       {/* Mobile Menu */}
-      <div 
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`} 
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'}`}
         id="mobile-menu"
-      > 
-        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-neutral-900/95 backdrop-blur-md shadow-inner">
+      >
+        <div className="px-4 pt-2 pb-6 space-y-1 backdrop-blur-md" style={{ backgroundColor: 'rgba(15,17,21,0.97)', borderTop: '1px solid var(--border-subtle)' }}>
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               onClick={(e) => { e.preventDefault(); navigateToSection(link.id); }}
-              className={`${navItemClasses(link.id)} block`}
+              className={`${navItemClasses(link.id)} block py-3`}
               aria-current={activeSection === link.id ? 'page' : undefined}
             >
               {link.label}

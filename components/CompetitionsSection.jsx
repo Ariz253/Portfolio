@@ -55,12 +55,15 @@ export default function CompetitionsSection() {
   }, { scope: containerRef });
 
   return (
-    <Section id="competitions" title="Competitions & Achievements" className="bg-neutral-900">
+    <Section id="competitions" title="Milestones & Achievements" style={{ backgroundColor: 'var(--bg-secondary)' }}>
       <div ref={containerRef} className="max-w-4xl mx-auto space-y-6">
         {competitions.map((c, i) => (
           <div 
             key={i} 
-            className="competition-card group relative bg-neutral-800/50 backdrop-blur-sm border border-neutral-700/50 rounded-xl p-6 md:p-8 hover:border-primary/50 transition-colors duration-500 overflow-hidden shadow-lg"
+          className="competition-card group relative rounded-xl p-6 md:p-8 transition-all duration-300 overflow-hidden"
+            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)' }}
+            onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-accent)'}
+            onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
           >
             {/* Subtle glow effect on hover */}
             <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
@@ -68,36 +71,41 @@ export default function CompetitionsSection() {
             <div className="relative z-10 flex flex-col md:flex-row gap-4 md:gap-6 md:items-start">
               
               {/* Icon Container */}
-              <div className="flex-shrink-0 mt-1 bg-neutral-700/50 p-4 rounded-full text-secondary-light group-hover:text-primary-light group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(99,102,241,0.3)] transition-all duration-300">
-                <TrophyIcon className="w-7 h-7" />
+              <div className="flex-shrink-0 mt-1 p-3 rounded-full transition-all duration-300"
+                   style={{ backgroundColor: 'rgba(176,141,87,0.1)', color: 'var(--accent-primary)' }}>
+                <TrophyIcon className="w-6 h-6" />
               </div>
 
               {/* Content */}
               <div className="flex-grow">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-2 mb-2">
                   <a 
-                    href={c.link} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="text-xl font-bold text-neutral-100 hover:text-primary-light transition-colors duration-200 inline-flex items-center"
+                    href={c.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-lg font-bold transition-colors duration-200 inline-flex items-center"
+                    style={{ color: 'var(--text-primary)' }}
+                    onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-primary)'}
+                    onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
                   >
                     {c.title}
                   </a>
                   
                   {/* Date Badge */}
-                  <span className="text-sm font-medium text-secondary-light bg-secondary/10 border border-secondary/20 px-3 py-1 rounded-full w-fit">
+                  <span className="text-xs font-medium px-3 py-1 rounded-full w-fit"
+                        style={{ backgroundColor: 'rgba(176,141,87,0.1)', color: 'var(--accent-primary)', border: '1px solid var(--border-accent)' }}>
                     {c.date}
                   </span>
                 </div>
                 
-                <div className="text-primary-light font-medium mb-4">{c.role}</div>
+                <div className="text-sm font-medium mb-4" style={{ color: 'var(--accent-primary)' }}>{c.highlight}</div>
                 
                 {/* Bullet Points */}
                 {c.points?.length ? (
-                  <ul className="space-y-2 text-sm text-neutral-300">
+                  <ul className="space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
                     {c.points.map((p, idx) => (
                       <li key={idx} className="flex items-start">
-                        <span className="text-primary mr-3 mt-1.5 opacity-70 text-xs">◆</span>
+                        <span className="mr-3 mt-1.5 text-xs" style={{ color: 'var(--accent-primary)', opacity: 0.7 }}>◆</span>
                         <span className="leading-relaxed">{p}</span>
                       </li>
                     ))}

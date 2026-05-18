@@ -39,9 +39,9 @@ const skillsData = [
 ];
 
 const proficiencyStyles = {
-  'Proficient': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  'Competent': 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-  'Familiar': 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  Proficient: { background: 'rgba(176,141,87,0.12)', color: '#D1A56D', border: '1px solid rgba(176,141,87,0.28)' },
+  Competent: { background: 'rgba(167,173,183,0.08)', color: '#A7ADB7', border: '1px solid rgba(167,173,183,0.2)' },
+  Familiar: { background: 'rgba(167,173,183,0.05)', color: '#6B7280', border: '1px solid rgba(167,173,183,0.12)' },
 };
 
 const SkillsSection = () => {
@@ -81,13 +81,15 @@ const SkillsSection = () => {
   }, { scope: containerRef });
 
   return (
-    <Section id={SECTION_IDS.SKILLS} title="My Technical Skills" className="bg-neutral-900 overflow-hidden">
+    <Section id={SECTION_IDS.SKILLS} title="Technical Skills" className="overflow-hidden"
+      style={{ backgroundColor: 'var(--bg-primary)' }}>
       <div ref={containerRef} className="space-y-16 max-w-5xl mx-auto">
         {categories.map(category => (
           <div key={category} className="skill-category-block">
             
-            <h3 className="category-title text-2xl font-bold text-neutral-100 mb-8 flex items-center">
-              <span className="w-8 h-px bg-primary mr-4 hidden sm:block"></span>
+            <h3 className="category-title text-xl font-bold mb-8 flex items-center"
+                style={{ color: 'var(--text-primary)' }}>
+              <span className="w-6 h-px mr-4 hidden sm:block" style={{ backgroundColor: 'var(--accent-primary)' }}></span>
               {category}
             </h3>
             
@@ -97,29 +99,28 @@ const SkillsSection = () => {
                 .map((skill) => (
                   <div
                     key={skill.name}
-                    className="skill-item group relative bg-neutral-800/40 backdrop-blur-sm border border-neutral-700/50 p-4 rounded-xl hover:bg-neutral-800 hover:border-primary/50 transition-all duration-300 cursor-default flex-grow sm:flex-grow-0 min-w-[140px]" 
+                    className="skill-item group relative p-4 rounded-xl transition-all duration-300 cursor-default flex-grow sm:flex-grow-0 min-w-[140px]"
+                    style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)' }}
+                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-accent)'}
+                    onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
                   >
                     <div className="flex flex-col h-full justify-between gap-3">
-                      <span className="text-neutral-100 font-semibold text-lg tracking-wide">{skill.name}</span>
-                      <span className={`self-start text-xs px-3 py-1 rounded-full border ${proficiencyStyles[skill.proficiency]}`}>
+                      <span className="font-semibold text-base tracking-wide" style={{ color: 'var(--text-primary)' }}>{skill.name}</span>
+                      <span className="self-start text-xs px-2.5 py-0.5 rounded-full"
+                            style={proficiencyStyles[skill.proficiency]}>
                         {skill.proficiency}
                       </span>
                     </div>
-                    
-                    {/* Tooltip Hover Effect */}
+
+                    {/* Tooltip */}
                     {skill.description && (
-                      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-4 w-64 p-4 
-                                     bg-neutral-800 border border-neutral-700 text-neutral-300 text-sm rounded-xl shadow-2xl 
-                                     opacity-0 invisible group-hover:opacity-100 group-hover:visible 
+                      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-4 w-64 p-4
+                                     text-sm rounded-xl shadow-2xl
+                                     opacity-0 invisible group-hover:opacity-100 group-hover:visible
                                      transition-all duration-300 ease-in-out pointer-events-none z-20
-                                     group-hover:-translate-y-2">
-                        {/* Tooltip arrow */}
-                        <div className="absolute top-full left-1/2 transform -translate-x-1/2 -mt-px 
-                                        border-8 border-transparent border-t-neutral-700"></div>
-                        <div className="absolute top-full left-1/2 transform -translate-x-1/2 -mt-[2px] 
-                                        border-8 border-transparent border-t-neutral-800"></div>
-                        
-                        <p className="font-bold text-primary-light mb-1.5">{skill.name}</p>
+                                     group-hover:-translate-y-2"
+                           style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-accent)', color: 'var(--text-secondary)' }}>
+                        <p className="font-bold mb-1.5" style={{ color: 'var(--accent-primary)' }}>{skill.name}</p>
                         <p className="leading-relaxed">{skill.description}</p>
                       </div>
                     )}

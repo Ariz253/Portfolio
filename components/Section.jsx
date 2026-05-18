@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Section = ({ id, children, className = '', title, titleClassName = '' }) => {
+const Section = ({ id, children, className = '', style = {}, title, titleClassName = '' }) => {
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
   const lineRef = useRef(null);
@@ -16,7 +16,7 @@ const Section = ({ id, children, className = '', title, titleClassName = '' }) =
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%', // Triggers when the top of the section hits 80% down the screen
+          start: 'top 80%', // Triggers when the top of the section enters the viewport
           toggleActions: 'play none none reverse'
         }
       });
@@ -34,23 +34,31 @@ const Section = ({ id, children, className = '', title, titleClassName = '' }) =
   }, { scope: sectionRef });
 
   return (
-    <section 
-      id={id} 
+    <section
+      id={id}
       ref={sectionRef}
-      className={`relative py-16 md:py-24 ${className}`}
+      className={`relative py-16 md:py-24 overflow-hidden ${className}`}
+      style={style}
     >
+      {/* Atmosphere: faint grid */}
+      <div className="atm-grid" />
+      {/* Atmosphere: soft centred bronze radial */}
+      <div className="atm-glow" />
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-screen-xl relative z-10">
         {title && (
           <div className="mb-12 md:mb-16 text-center">
-            <h2 
+          <h2
               ref={titleRef}
-              className={`text-3xl sm:text-4xl font-bold text-neutral-100 ${titleClassName} opacity-0`}
+              className={`text-3xl sm:text-4xl font-bold ${titleClassName} opacity-0`}
+              style={{ color: 'var(--text-primary)' }}
             >
               {title}
             </h2>
-            <div 
+            <div
               ref={lineRef}
-              className="w-24 h-1.5 mx-auto mt-4 bg-primary rounded-full opacity-0 shadow-[0_0_10px_rgba(99,102,241,0.6)]"
+              className="mx-auto mt-4 opacity-0"
+              style={{ width: '48px', height: '2px', backgroundColor: 'var(--accent-primary)', borderRadius: '2px' }}
             ></div>
           </div>
         )}

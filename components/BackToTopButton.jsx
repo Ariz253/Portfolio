@@ -93,26 +93,28 @@ const BackToTopButton = () => {
         {/* SVG Progress Ring Background */}
         <svg width="56" height="56" className="absolute -inset-1 transform -rotate-90 drop-shadow-lg pointer-events-none">
           {/* Background Track */}
-          <circle 
-            cx="28" cy="28" r="24" 
-            className="stroke-neutral-800" 
-            strokeWidth="3" 
-            fill="transparent" 
+          <circle cx="28" cy="28" r="24"
+            className="stroke-neutral-800/50"
+            strokeWidth="2"
+            fill="transparent"
           />
           {/* Animated Progress Ring */}
-          <circle 
-            cx="28" cy="28" r="24" 
-            className="progress-ring-circle stroke-primary" 
-            strokeWidth="3" 
-            fill="transparent" 
+          <circle cx="28" cy="28" r="24"
+            className="progress-ring-circle"
+            strokeWidth="2"
+            fill="transparent"
+            stroke="var(--accent-primary)"
             strokeLinecap="round"
           />
         </svg>
 
         {/* Actual Button */}
         <button
-          className="bg-neutral-800 hover:bg-neutral-700 text-primary-light p-3 rounded-full shadow-lg transition-colors duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-neutral-900 relative z-10 w-12 h-12 flex items-center justify-center border border-neutral-700/50 group-hover:text-primary transition-all"
-          tabIndex={-1} // Let the parent div handle the click/focus semantics
+          className="p-3 rounded-full shadow-lg transition-all duration-300 focus:outline-none relative z-10 w-12 h-12 flex items-center justify-center"
+          style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-accent)', color: 'var(--accent-primary)' }}
+          onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(176,141,87,0.15)'}
+          onMouseLeave={e => e.currentTarget.style.backgroundColor = 'var(--bg-card)'}
+          tabIndex={-1}
         >
           <ArrowUpIcon className="w-5 h-5 transform group-hover:-translate-y-1 transition-transform duration-300" />
         </button>

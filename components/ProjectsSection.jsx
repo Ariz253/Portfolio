@@ -89,7 +89,7 @@ const ProjectsSection = () => {
   }, { scope: containerRef });
 
   return (
-    <Section id={SECTION_IDS.PROJECTS} title="My Projects" className="bg-neutral-800">
+    <Section id={SECTION_IDS.PROJECTS} title="Projects" style={{ backgroundColor: 'var(--bg-secondary)' }}>
       <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-[1000px]">
         {projectsData.map(project => (
           <div key={project.id} className="gsap-project-card group/card">
